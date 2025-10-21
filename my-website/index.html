@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>你的名字 - 个人主页</title>
+  <meta name="description" content="个人主页 — 简介、项目与联系方式" />
+  <link rel="icon" href="data:;base64,iVBORw0KGgo="> <!-- 占位 favicon -->
+  <style>
+    /* 简洁响应式样式（可替换为 Tailwind 或外部 CSS） */
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#94a3b8; --accent:#7c3aed; --glass: rgba(255,255,255,0.04);
+      --text:#e6eef8;
+    }
+    [data-theme="light"]{ --bg:#f7fbff; --card:#ffffff; --muted:#475569; --accent:#7c3aed; --glass: rgba(15,23,42,0.04); --text:#0b1220 }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;color:var(--text);background:linear-gradient(180deg,var(--bg),rgba(0,0,0,0));-webkit-font-smoothing:antialiased}
+    .container{max-width:980px;margin:36px auto;padding:24px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .avatar{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#06b6d4);display:flex;align-items:center;justify-content:center;font-weight:700}
+    .nav{display:flex;gap:12px;align-items:center}
+    .btn{background:var(--glass);border:1px solid rgba(255,255,255,0.03);padding:8px 12px;border-radius:10px;cursor:pointer}
+    .btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.06)}
+
+    main{margin-top:28px}
+    .hero{display:grid;grid-template-columns:1fr 320px;gap:20px;align-items:start}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:20px;border-radius:14px;border:1px solid rgba(255,255,255,0.03)}
+    h1{margin:0;font-size:28px}
+    p.lead{color:var(--muted);margin-top:10px;line-height:1.6}
+
+    .skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .tag{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.03);font-size:13px}
+
+    .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
+    .project{padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent)}
+    .project h3{margin:0 0 6px 0}
+    .muted{color:var(--muted);font-size:14px}
+
+    aside .contact-card{position:sticky;top:24px}
+    .socials{display:flex;gap:10px;margin-top:12px}
+    a.icon{display:inline-flex;padding:8px;border-radius:10px;background:var(--glass);text-decoration:none}
+
+    footer{margin-top:34px;color:var(--muted);font-size:14px;text-align:center}
+
+    /* 响应式 */
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr}
+      .projects{grid-template-columns:1fr}
+      .avatar{width:48px;height:48px}
+    }
+  </style>
+</head>
+<body data-theme="dark">
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="avatar">你</div>
+        <div>
+          <div style="font-weight:700">你的名字</div>
+          <div class="muted" style="font-size:13px">前端工程师 · 设计爱好者 · 开源贡献者</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="btn" id="themeToggle">切换主题</button>
+        <a class="btn secondary" href="#contact">联系我</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <div class="card">
+            <h1>你好，我是 你的名字 👋</h1>
+            <p class="lead">我是一名热爱构建直观、快速的 web 应用的开发者。当前专注于 React / Vue / TypeScript 与现代前端架构，偶尔做做设计与性能优化。</p>
+
+            <div class="skills">
+              <div class="tag">TypeScript</div>
+              <div class="tag">React</div>
+              <div class="tag">Next.js</div>
+              <div class="tag">Node.js</div>
+              <div class="tag">Tailwind CSS</div>
+              <div class="tag">Figma</div>
+            </div>
+
+            <div style="margin-top:16px;display:flex;gap:10px">
+              <a class="btn" href="#projects">我的项目</a>
+              <a class="btn secondary" href="#contact">邀请合作</a>
+            </div>
+          </div>
+
+          <section id="projects" style="margin-top:18px">
+            <h2 style="margin:0 0 8px 0">精选项目</h2>
+            <div class="projects">
+              <div class="project">
+                <h3>项目 A</h3>
+                <div class="muted">简短描述：一个使用 Next.js 的博客/文档网站模版。</div>
+                <div style="margin-top:8px"><a class="btn" href="#">查看源码</a></div>
+              </div>
+              <div class="project">
+                <h3>项目 B</h3>
+                <div class="muted">简短描述：一个基于 React 的可视化数据看板。</div>
+                <div style="margin-top:8px"><a class="btn" href="#">演示链接</a></div>
+              </div>
+              <div class="project">
+                <h3>项目 C</h3>
+                <div class="muted">简短描述：开源小工具与 NPM 包合集。</div>
+                <div style="margin-top:8px"><a class="btn" href="#">NPM / GitHub</a></div>
+              </div>
+              <div class="project">
+                <h3>项目 D</h3>
+                <div class="muted">简短描述：性能优化与 Lighthouse 提升案例。</div>
+                <div style="margin-top:8px"><a class="btn" href="#">阅读案例</a></div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <aside>
+          <div class="card contact-card">
+            <h3 style="margin-top:0">联系方式</h3>
+            <div class="muted">邮件 / 社交</div>
+            <div style="margin-top:10px">📧 <a href="mailto:your@email.com">your@email.com</a></div>
+            <div style="margin-top:10px">📄 <a href="#" download>下载简历</a></div>
+
+            <div class="socials">
+              <a class="icon" href="#" title="GitHub" aria-label="GitHub">
+                <!-- GitHub SVG -->
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 .5C5.65.5.75 5.4.75 11.75c0 4.85 3.15 8.95 7.52 10.4.55.1.75-.24.75-.53 0-.26-.01-1.14-.02-2.07-3.06.67-3.71-.75-3.95-1.44-.13-.36-.7-1.44-1.2-1.73-.41-.24-1-.84-.01-.86.93-.02 1.6.86 1.82 1.22 1.06 1.78 2.75 1.27 3.42.97.11-.76.41-1.27.74-1.56-2.73-.31-5.6-1.37-5.6-6.09 0-1.34.48-2.43 1.27-3.29-.13-.32-.55-1.63.12-3.39 0 0 1.03-.33 3.38 1.26.98-.27 2.04-.4 3.09-.4 1.05 0 2.11.14 3.09.4 2.34-1.58 3.36-1.26 3.36-1.26.67 1.76.25 3.07.12 3.39.79.86 1.27 1.95 1.27 3.29 0 4.73-2.88 5.77-5.62 6.08.42.36.8 1.08.8 2.18 0 1.57-.01 2.84-.01 3.23 0 .29.2.64.76.53C20.1 20.7 23.25 16.6 23.25 11.75 23.25 5.4 18.35.5 12 .5z" fill="currentColor"/></svg>
+              </a>
+              <a class="icon" href="#" title="LinkedIn" aria-label="LinkedIn">
+                <!-- LinkedIn SVG -->
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4.98 3.5C3.88 3.5 3 4.38 3 5.48c0 1.1.88 1.98 1.98 1.98A1.99 1.99 0 0 0 6.96 5.48C6.96 4.38 6.08 3.5 4.98 3.5zM3.5 8.75h3V20h-3V8.75zM9.5 8.75h2.85v1.55h.04c.4-.76 1.38-1.55 2.84-1.55 3.04 0 3.6 2 3.6 4.6V20h-3v-4.6c0-1.1 0-2.5-1.52-2.5-1.52 0-1.75 1.18-1.75 2.4V20h-3V8.75z" fill="currentColor"/></svg>
+              </a>
+            </div>
+
+          </div>
+        </aside>
+      </section>
+
+      <section id="contact" style="margin-top:18px">
+        <div class="card">
+          <h2 style="margin:0">联系我</h2>
+          <p class="muted">发送邮件或填写下面的信息（示例表单，实际需后端或表单服务）</p>
+          <form style="margin-top:12px" onsubmit="handleSubmit(event)">
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <input id="name" placeholder="你的名字" style="flex:1;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--text)" required>
+              <input id="email" type="email" placeholder="你的邮箱" style="flex:1;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--text)" required>
+            </div>
+            <textarea id="message" placeholder="你想说的..." style="width:100%;margin-top:8px;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--text)" rows="5" required></textarea>
+            <div style="margin-top:8px"><button class="btn" type="submit">发送</button></div>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      © <span id="year"></span> 你的名字 · 构建更好的 web。
+    </footer>
+  </div>
+
+  <script>
+    // 简单交互：主题切换 + 表单示例
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', ()=>{
+      const root = document.body;
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    });
+
+    // 表单处理：示例使用 mailto（没有后端时可用）
+    function handleSubmit(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const subject = encodeURIComponent('来自个人主页的消息 — ' + name);
+      const body = encodeURIComponent(`姓名: ${name}\n邮箱: ${email}\n\n${message}`);
+      window.location.href = `mailto:your@email.com?subject=${subject}&body=${body}`;
+    }
+
+    // 年份
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
